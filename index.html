@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastStrap</title>
+<meta name="description" content="FastStrap is a free Roblox launcher for Windows with an FPS unlocker, graphics presets, custom skies, a server finder and more.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FastStrap">
+<meta property="og:title" content="FastStrap">
+<meta property="og:description" content="The faster way to play Roblox. Free for Windows 10 and 11.">
+<meta property="og:url" content="https://faststrapped.github.io/FastStrap/">
+<meta property="og:image" content="https://faststrapped.github.io/FastStrap/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f3d91">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#111419;--panel:#151a21;--line:#222a36;--text:#e6e9ef;--soft:#9aa4b5;--dim:#7c879a;--navy:#0f3d91;--navy-hi:#2f63c4}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #7fa6e8;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+
+/* top bar */
+.top{height:64px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 64px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.brand img{width:28px;height:28px}
+.links{display:flex;gap:30px;font-size:15px;color:#d3def3}
+.links a:hover,.links button:hover{color:#fff}
+.links .on{color:#fff;font-weight:600}
+.links button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:.95fr 1.1fr;gap:60px;align-items:center;padding:100px 0 110px}
+h1{font-size:64px;font-weight:700;letter-spacing:-1.6px;line-height:1.08}
+.btns{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;line-height:1.2;white-space:nowrap;font-weight:600;font-size:17px;padding:14px 25px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:#1450b8}
+.btn.ghost{border-color:#2a3240}
+.btn.ghost:hover{border-color:#44506a}
+.note{margin-top:18px;font-size:14px;color:var(--dim)}
+.note b{color:var(--text);font-weight:600}
+hr{border:0;border-top:1px solid #1d232d}
+
+/* app windows */
+.win{background:#12161d;border:1px solid #232b38;border-radius:12px;overflow:hidden;color:var(--text)}
+.tb{height:36px;background:#181d26;border-bottom:1px solid #232b38;display:flex;align-items:center;padding:0 14px;gap:9px;font-size:13px;color:#8592a6}
+.tb img{width:16px;height:16px}
+.tb .x{margin-left:auto;letter-spacing:14px;color:#5b6678}
+.wb{padding:24px}
+.lab{font-size:13px;color:#8592a6;margin-bottom:10px}
+.home{box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.hb{display:grid;grid-template-columns:178px 1fr}
+.side{background:#151a22;border-right:1px solid #232b38;padding:14px 8px;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.nav{display:flex;align-items:center;gap:10px;font-size:13px;color:#c9d1de;padding:7px 10px;border-radius:8px}
+.nav svg{width:16px;height:16px;flex:none;color:#c9d1de}
+.beta{font-size:10px;color:#9aa4b5;border:1px solid #384252;border-radius:5px;padding:0 5px;line-height:15px}
+.warn{width:15px;height:15px;border-radius:50%;background:#f59e0b;color:#111;font-size:10px;font-weight:800;display:grid;place-items:center;margin-left:-4px}
+.nav.on{background:var(--navy);color:#fff;font-weight:600}
+.sep{height:1px;background:#232b38;margin:8px 6px}
+.main{padding:24px 26px;display:flex;flex-direction:column;justify-content:center}
+.hi{font-size:22px;font-weight:700}
+.hs{font-size:14px;color:#8592a6;margin-top:2px}
+.launch{margin-top:18px;background:var(--navy);color:#fff;font-weight:700;font-size:17px;text-align:center;padding:15px;border-radius:10px}
+.prof{display:flex;justify-content:space-between;margin-top:12px;background:#1a202b;border:1px solid #262f3d;border-radius:9px;padding:10px 14px;font-size:13px;color:#8592a6}
+.prof b{color:var(--text);font-weight:600}
+.rl{font-size:13px;color:#8592a6;margin:18px 0 8px}
+.rg{display:flex;flex-direction:column;gap:7px}
+.g{display:flex;align-items:center;gap:12px;font-size:14px}
+.g i{width:34px;height:34px;border-radius:8px;display:block}
+.g span{flex:1}
+.g em{font-style:normal;font-size:12px;color:#7fa6e8;font-weight:600}
+.stats{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;gap:6px 10px;align-items:baseline;margin-top:18px;padding-top:14px;border-top:1px solid #232b38;font-size:12px;color:#8592a6}
+.stats b{color:var(--text);font-size:14px}
+.big{font-size:48px;font-weight:700}
+.big span{font-size:18px;color:#8592a6;font-weight:600;margin-left:6px}
+.sl{height:8px;background:#232b38;border-radius:9px;margin:16px 0 18px;position:relative}
+.sl i{position:absolute;left:0;top:0;bottom:0;width:72%;background:var(--navy-hi);border-radius:9px}
+.sl b{position:absolute;left:72%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;background:#fff;border-radius:50%}
+.chips{display:flex;gap:10px}
+.chips div{flex:1;text-align:center;padding:9px 0;border-radius:8px;background:#1a202b;border:1px solid #262f3d;font-size:14px;font-weight:600;color:#b5c0d2}
+.chips .on{background:var(--navy);border-color:var(--navy-hi);color:#fff}
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pre>div{border-radius:10px;background:#1a202b;border:1px solid #262f3d;padding:16px}
+.pre>.on{border-color:var(--navy-hi);background:#13294d}
+.pre h4{font-size:16px}
+.pre p{font-size:12px;color:#8592a6;margin-top:4px;line-height:1.45}
+.bars{display:flex;gap:4px;margin-bottom:12px;align-items:flex-end;height:22px}
+.bars s{display:block;width:8px;border-radius:2px;background:#2b3546}
+.bars s.lit{background:var(--navy-hi)}
+.srv>div{display:grid;grid-template-columns:1.4fr .8fr .8fr auto;align-items:center;padding:12px 4px;border-bottom:1px solid #1f2733;font-size:14px}
+.srv>div:last-child{border:0}
+.srv .h{color:#6b778a;font-size:12px;padding-top:0}
+.ms{color:#4ade80;font-weight:600}.ms.y{color:#facc15}
+.jn{background:var(--navy);color:#fff;font-weight:600;font-size:13px;padding:6px 13px;border-radius:7px}
+
+/* features */
+.feat{padding:80px 0 0}
+.feat h2{font-size:34px;font-weight:700;letter-spacing:-.5px}
+.feat .lead{font-size:16px;color:var(--dim);margin-top:6px}
+.rows{display:flex;flex-direction:column;gap:80px;margin-top:56px}
+.row{display:grid;grid-template-columns:.9fr 1.15fr;gap:60px;align-items:center}
+.row.rev .txt{order:2}
+.txt h3{font-size:24px;font-weight:700}
+.txt p{font-size:16px;color:var(--soft);margin-top:10px;line-height:1.65;max-width:400px}
+
+/* everything pops in as it scrolls into view, and again each time it comes back */
+.js .reveal{opacity:0;transform:translateY(70px) scale(.96);filter:blur(6px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+.js .reveal.out{transition-duration:.25s;transition-delay:0ms}
+/* donate */
+.give{margin-top:100px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+.give h2{font-size:26px;font-weight:700}
+.give p{color:var(--soft);font-size:16px;margin-top:8px;line-height:1.6;max-width:520px}
+.gb{display:flex;gap:12px;flex-wrap:wrap}
+.gb .btn{font-size:16px;padding:13px 22px;white-space:nowrap}
+
+/* footer */
+.ftr{margin-top:110px;border-top:1px solid #1d232d;padding:34px 0 44px}
+.ftr .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.small{font-size:14px;color:var(--dim);line-height:1.5}
+.cols{display:flex;gap:70px;font-size:14px}
+.cols>div{display:flex;flex-direction:column;gap:9px;color:var(--soft)}
+.cols b{color:var(--text);font-weight:600}
+.cols a:hover{color:#fff}
+
+/* donate popup */
+.modal{position:fixed;inset:0;background:rgba(5,8,12,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.open{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;width:100%;max-width:380px;position:relative;text-align:center}
+.card h3{font-size:22px;font-weight:700}
+.card p{color:var(--soft);font-size:14px;margin-top:8px;line-height:1.55}
+.card .opts{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.opt{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#1a202b;border:1px solid #262f3d;border-radius:11px;padding:13px 16px}
+.opt:hover{border-color:var(--navy-hi)}
+.opt b{display:block;font-size:15px}
+.opt span{font-size:12px;color:var(--dim)}
+.close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:8px;background:none;border:0;color:var(--soft);font-size:18px;cursor:pointer}
+.close:hover{background:#1f2733;color:#fff}
+
+
+/* clickable app window */
+.tbhome{display:flex;align-items:center;gap:9px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.tbhome:hover{color:#fff}
+button.nav{background:none;border:0;font:inherit;font-size:13px;text-align:left;cursor:pointer;width:100%}
+button.nav:hover{background:#1b2230}
+button.nav.on{background:var(--navy);color:#fff;font-weight:600}
+button.nav.on svg{color:#fff}
+.hb{height:452px}
+#pane{overflow-y:auto;justify-content:flex-start;scrollbar-width:thin;scrollbar-color:#2a3342 transparent}
+#pane.home-pane{justify-content:center}
+#pane.swap{animation:paneIn .28s cubic-bezier(.16,1,.3,1)}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pt{font-size:20px;font-weight:700}
+.ps{font-size:13px;color:#8592a6;margin-top:2px}
+.pwarn{margin-top:12px;font-size:12px;color:#f5c26b;background:#2a2112;border:1px solid #4a3a1c;border-radius:8px;padding:8px 10px}
+.ph{font-size:12px;color:#8592a6;margin:16px 0 6px}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;background:#171c25;border:1px solid #232b38;border-radius:9px;margin-bottom:6px}
+.pr .l b{display:block;font-size:13px;font-weight:600}
+.pr .l span{display:block;font-size:11.5px;color:#8592a6;margin-top:1px;line-height:1.35}
+.tg{width:34px;height:19px;border-radius:10px;background:#2b3546;position:relative;flex:none;border:0;cursor:pointer}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#c9d1de;transition:left .18s}
+.tg.on{background:var(--navy-hi)}
+.tg.on::after{left:17px;background:#fff}
+.dd{font-size:12px;background:#1d2430;border:1px solid #2b3546;border-radius:7px;padding:5px 10px;white-space:nowrap;color:#dfe5ee}
+.dd::after{content:" ▾";color:#7c879a}
+.pb{font-size:12px;font-weight:600;background:#1d2430;border:1px solid #2b3546;border-radius:7px;padding:5px 11px;white-space:nowrap}
+.pb.blue{background:var(--navy);border-color:var(--navy-hi);color:#fff}
+.radios{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.radio{background:#171c25;border:1px solid #232b38;border-radius:9px;padding:10px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.radio b{display:block;font-size:13px}
+.radio span{display:block;font-size:11px;color:#8592a6;margin-top:3px;line-height:1.35}
+.radio.on{border-color:var(--navy-hi);background:#13294d}
+.rng{width:120px;height:5px;border-radius:5px;background:#2b3546;position:relative;flex:none}
+.rng i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--navy-hi)}
+.rng b{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff}
+.sw{display:flex;gap:6px}
+.sw i{width:18px;height:18px;border-radius:50%;display:block}
+.sw i.on{box-shadow:0 0 0 2px #12161d,0 0 0 4px #c9d1de}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{border-radius:8px;overflow:hidden;position:relative;border:2px solid transparent;cursor:pointer;background:none;padding:0}
+.tile.on{border-color:var(--navy-hi)}
+.tile img{width:100%;height:58px;object-fit:cover;display:block}
+.tile span{position:absolute;left:6px;bottom:4px;font-size:10.5px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
+.curs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cur{background:#5a7fa8;border-radius:7px;height:46px;overflow:hidden;position:relative;border:2px solid transparent;cursor:pointer;padding:0}
+.cur.on{border-color:#fff}
+.cur img{position:absolute;width:64px;height:64px;left:50%;top:50%;margin:-40px 0 0 -40px}
+.flags{border:1px solid #232b38;border-radius:9px;overflow:hidden;font-size:11.5px}
+.flags div{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 10px;border-bottom:1px solid #1f2733}
+.flags div:last-child{border:0}
+.flags .fh{color:#7c879a;background:#171c25}
+.flags code{font-family:Consolas,monospace;font-size:11px;color:#dfe5ee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.plist .pr b{font-size:13px}
+
+@media (max-width:980px){
+  .top{padding:0 20px}
+  .links{gap:18px;font-size:14px}
+  .wrap{padding:0 20px}
+  .hero{grid-template-columns:1fr;padding:60px 0 70px;gap:44px}
+  h1{font-size:46px}
+  .row,.row.rev{grid-template-columns:1fr;gap:24px}
+  .row.rev .txt{order:0}
+  .give{flex-direction:column;align-items:flex-start;padding:28px}
+  .ftr .wrap{flex-direction:column}
+}
+@media (max-width:560px){
+  .brand span{display:none}
+  .hb{grid-template-columns:1fr}
+  .side{display:none}
+  .hb{height:auto}
+  .stats{grid-template-columns:auto 1fr auto 1fr}
+  .pre{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{transform:none;filter:none;transition:opacity .6s ease}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="logo.png" alt=""><span>FastStrap</span></a>
+  <nav class="links">
+    <a class="on" href="#">Home</a>
+    <a href="https://github.com/faststrapped/FastStrap" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://discord.gg/faststrap" target="_blank" rel="noopener">Discord</a>
+    <button type="button" data-donate>Donate</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="reveal">The faster way<br>to play Roblox.</h1>
+      <div class="btns reveal" style="--d:120ms">
+        <a class="btn primary" id="download" href="https://github.com/faststrapped/FastStrap/releases/latest/download/FastStrap.exe">Download FastStrap</a>
+        <a class="btn ghost" href="https://github.com/faststrapped/FastStrap" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <p class="note reveal" id="note" style="--d:200ms">For Windows 10 and 11.</p>
+    </div>
+
+    <div class="win home reveal" style="--d:250ms">
+      <div class="tb"><button type="button" class="tbhome" data-page="home"><img src="logo.png" alt="">FastStrap</button><span class="x" aria-hidden="true">–▢✕</span></div>
+      <div class="hb">
+        <div class="side"><button type="button" class="nav" data-page="graphics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Graphics</button><button type="button" class="nav" data-page="appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.5-.3-.9-.3-1.4 0-.8.7-1.5 1.5-1.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Appearance</button><button type="button" class="nav" data-page="behavior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Behavior</button><div class="sep"></div><button type="button" class="nav" data-page="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Performance<span class="beta">Beta</span></button><button type="button" class="nav" data-page="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Filters<span class="beta">Beta</span></button><button type="button" class="nav" data-page="skies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 17 18z"/></svg>Skies<span class="beta">Beta</span><span class="warn">!</span></button><button type="button" class="nav" data-page="mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg>Mods<span class="beta">Beta</span><span class="warn">!</span></button><div class="sep"></div><button type="button" class="nav" data-page="profiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profiles</button><button type="button" class="nav" data-page="extras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Extras</button><button type="button" class="nav" data-page="advanced"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>Advanced</button></div>
+        <div class="main" id="pane">
+          <div class="hi">Good evening</div>
+          <div class="hs">Ready when you are.</div>
+          <div class="launch">Launch Roblox</div>
+          <div class="prof"><span>Profile</span><b>Competitive</b></div>
+          <div class="rl">Recent games</div>
+          <div class="rg">
+            <div class="g"><i style="background:linear-gradient(135deg,#ff8a3d,#ff3d6e)"></i><span>Obby Tower</span><em>Rejoin</em></div>
+            <div class="g"><i style="background:linear-gradient(135deg,#3ddc97,#1f8fff)"></i><span>Island Tycoon</span><em>Rejoin</em></div>
+            <div class="g"><i style="background:linear-gradient(135deg,#a66bff,#3a5cff)"></i><span>Street Racing</span><em>Rejoin</em></div>
+          </div>
+          <div class="stats"><span>FPS cap</span><b>240</b><span>Graphics</span><b>High</b><span>Sky</span><b>Galaxy</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="reveal">
+
+  <section class="feat" id="features">
+    <h2 class="reveal">What it does</h2>
+    <p class="lead reveal" style="--d:100ms">The things people use it for every day.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="txt reveal"><h3>No more 60 FPS cap</h3><p>Set it to 144, 240 or uncapped. It sticks, even after Roblox updates.</p></div>
+        <div class="win reveal" style="--d:150ms" aria-hidden="true">
+          <div class="tb"><img src="logo.png" alt="">FastStrap · Graphics<span class="x">–▢✕</span></div>
+          <div class="wb">
+            <div class="lab">FPS cap</div>
+            <div class="big">240<span>FPS</span></div>
+            <div class="sl"><i></i><b></b></div>
+            <div class="chips"><div>60</div><div>144</div><div class="on">240</div><div>No cap</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row rev">
+        <div class="txt reveal"><h3>Graphics in one click</h3><p>Pick Fast if your PC struggles, High if it doesn't. FastStrap handles the rest.</p></div>
+        <div class="win reveal" style="--d:150ms" aria-hidden="true">
+          <div class="tb"><img src="logo.png" alt="">FastStrap · Graphics<span class="x">–▢✕</span></div>
+          <div class="wb">
+            <div class="lab">Preset</div>
+            <div class="pre">
+              <div><div class="bars"><s class="lit" style="height:8px"></s><s style="height:12px"></s><s style="height:16px"></s><s style="height:20px"></s></div><h4>Fast</h4><p>Most FPS. Best for low-end PCs.</p></div>
+              <div><div class="bars"><s class="lit" style="height:8px"></s><s class="lit" style="height:12px"></s><s style="height:16px"></s><s style="height:20px"></s></div><h4>Balanced</h4><p>Good looks, smooth FPS.</p></div>
+              <div class="on"><div class="bars"><s class="lit" style="height:8px"></s><s class="lit" style="height:12px"></s><s class="lit" style="height:16px"></s><s class="lit" style="height:20px"></s></div><h4>High</h4><p>Sharpest shadows and textures.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="txt reveal"><h3>Find a good server</h3><p>See where each server is and what your ping would be before you join.</p></div>
+        <div class="win reveal" style="--d:150ms" aria-hidden="true">
+          <div class="tb"><img src="logo.png" alt="">FastStrap · Server finder<span class="x">–▢✕</span></div>
+          <div class="wb srv">
+            <div class="h"><span>Region</span><span>Ping</span><span>Players</span><span></span></div>
+            <div><span>Frankfurt, DE</span><span class="ms">14 ms</span><span>27/30</span><span class="jn">Join</span></div>
+            <div><span>Amsterdam, NL</span><span class="ms">22 ms</span><span>18/30</span><span class="jn">Join</span></div>
+            <div><span>Paris, FR</span><span class="ms">29 ms</span><span>30/30</span><span class="jn">Join</span></div>
+            <div><span>London, UK</span><span class="ms y">41 ms</span><span>9/30</span><span class="jn">Join</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="give reveal" id="donate">
+      <div><h2>Like FastStrap?</h2><p>It's free and always will be. If it made your games better, you can help keep it going.</p></div>
+      <div class="gb">
+        <a class="btn primary" href="https://www.roblox.com/games/115879016719411/Baseplate#!/store" target="_blank" rel="noopener">Donate Robux</a>
+        <a class="btn ghost" href="https://paypal.me/faststrap" target="_blank" rel="noopener">Donate with PayPal</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="small reveal">© 2026 FastStrap<br>Not affiliated with Roblox Corporation.</div>
+    <div class="cols reveal" style="--d:120ms">
+      <div><b>FastStrap</b>
+        <a href="https://github.com/faststrapped/FastStrap/releases/latest/download/FastStrap.exe">Download</a>
+        <a href="https://github.com/faststrapped/FastStrap/releases" target="_blank" rel="noopener">Changelog</a>
+      </div>
+      <div><b>Community</b>
+        <a href="https://discord.gg/faststrap" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/faststrapped/FastStrap" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+  <div class="card">
+    <button class="close" type="button" aria-label="Close">✕</button>
+    <h3 id="donateTitle">Support FastStrap</h3>
+    <p>FastStrap is free. If you like it, a donation helps keep it going. Thank you!</p>
+    <div class="opts">
+      <a class="opt" href="https://www.roblox.com/games/115879016719411/Baseplate#!/store" target="_blank" rel="noopener"><div><b>Donate Robux</b><span>Buy a game pass on Roblox</span></div><span>›</span></a>
+      <a class="opt" href="https://paypal.me/faststrap" target="_blank" rel="noopener"><div><b>Donate with PayPal</b><span>paypal.me/faststrap</span></div><span>›</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add("js");
+
+// Latest version and total downloads, straight from GitHub
+(function () {
+  var REPO = "faststrapped/FastStrap";
+  var note = document.getElementById("note");
+  var dl = document.getElementById("download");
+
+  function show(info) {
+    note.innerHTML = "Version " + info.version + " for Windows 10 and 11. Downloaded <b>" +
+      info.downloads.toLocaleString("en-US") + "</b> times.";
+    if (info.url) dl.href = info.url;
+    dl.textContent = "Download FastStrap " + info.version;
+  }
+
+  try {
+    var cached = JSON.parse(localStorage.getItem("fs-release") || "null");
+    if (cached && Date.now() - cached.at < 10 * 60 * 1000) { show(cached); return; }
+  } catch (e) {}
+
+  fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (releases) {
+      var downloads = 0, latest = null;
+      releases.forEach(function (r) {
+        (r.assets || []).forEach(function (a) { downloads += a.download_count; });
+        if (!latest && !r.draft && !r.prerelease) latest = r;
+      });
+      if (!latest) return;
+      var exe = (latest.assets || []).filter(function (a) { return a.name === "FastStrap.exe"; })[0];
+      var info = {
+        version: latest.tag_name.replace(/^v/i, ""),
+        downloads: downloads,
+        url: exe ? exe.browser_download_url : null,
+        at: Date.now()
+      };
+      show(info);
+      try { localStorage.setItem("fs-release", JSON.stringify(info)); } catch (e) {}
+    })
+    .catch(function () { /* keep the default text and link if GitHub can't be reached */ });
+})();
+
+// Everything pops in as it scrolls into view, and again every time it comes back into view
+(function () {
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var el = e.target;
+      if (e.isIntersecting) { el.classList.remove("out"); el.classList.add("in"); }
+      else if (e.boundingClientRect.top > 0) { el.classList.add("out"); el.classList.remove("in"); }
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+  function handle(entries) {
+    entries.forEach(function (e) {
+      var el = e.target;
+      if (e.isIntersecting) { el.classList.remove("out"); el.classList.add("in"); }
+      else if (e.boundingClientRect.top > 0) { el.classList.add("out"); el.classList.remove("in"); }
+    });
+  }
+  var low = new IntersectionObserver(handle, { threshold: 0 });
+  requestAnimationFrame(function () {
+    items.forEach(function (el) { (el.closest(".ftr") ? low : io).observe(el); });
+  });
+})();
+
+// Clickable FastStrap window: each sidebar item shows what that page has in the app
+(function () {
+  var pane = document.getElementById("pane");
+  if (!pane) return;
+  var homeHTML = pane.innerHTML;
+  function row(name, sub, ctl) { return '<div class="pr"><div class="l"><b>' + name + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' + ctl + '</div>'; }
+  function tg(on) { return '<button type="button" class="tg' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="Toggle"></button>'; }
+  function dd(v) { return '<span class="dd">' + v + '</span>'; }
+  function pb(v, blue) { return '<span class="pb' + (blue ? ' blue' : '') + '">' + v + '</span>'; }
+  function rng(v) { return '<span class="rng"><i style="width:' + v + '%"></i><b style="left:' + v + '%"></b></span>'; }
+  function head(title, sub, warn) { return '<div class="pt">' + title + '</div><div class="ps">' + sub + '</div>' + (warn ? '<div class="pwarn">' + warn + '</div>' : ''); }
+  function h(x) { return '<div class="ph">' + x + '</div>'; }
+  var skies = [["galaxy","Galaxy"],["aurora","Aurora"],["sunset-glow","Sunset Glow"],["synthwave","Synthwave"],["ringed-planet","Ringed Planet"],["sakura-dawn","Sakura Dawn"]];
+  var cursors = ["soft","tri-white","tri-black","tri-blue","glass","midnight"];
+  var pages = {
+    graphics: head("Graphics", "Change how Roblox looks and runs.") + h("Graphics style") +
+      '<div class="radios"><button type="button" class="radio"><b>Fast</b><span>More FPS, simpler graphics.</span></button><button type="button" class="radio"><b>Balanced</b><span>Smooth and still looks good.</span></button><button type="button" class="radio on"><b>High</b><span>Highest quality Roblox allows.</span></button></div>' +
+      h("Frame rate") + row("Max FPS", "Match it to your monitor if you're not sure.", dd("240")) +
+      h("More options") + row("Renderer", "Set it back to Default if a game crashes.", dd("Default")) +
+      row("Anti-aliasing (MSAA)", "Smoother edges at the cost of performance.", dd("Default")) +
+      row("Texture quality", "Lower quality uses less video memory.", dd("Default")) +
+      row("Remove grass", "Hides terrain grass.", tg(false)) +
+      row("Disable DPI scaling", "Fixes blurry Roblox on high-DPI screens.", tg(false)),
+    appearance: head("Appearance", "Make FastStrap look the way you like.") +
+      row("Language", "", dd("English")) + row("Theme", "", dd("Dark")) +
+      row("Accent color", "", '<span class="sw"><i class="on" style="background:#2f8fff"></i><i style="background:#ff5fa2"></i><i style="background:#3ddc97"></i><i style="background:#ffb547"></i><i style="background:#a66bff"></i></span>') +
+      row("Custom background", "Use your own picture behind FastStrap.", pb("Choose…")) +
+      row("Recent games on the home screen", "", tg(true)),
+    behavior: head("Behavior", "What happens when you press Launch, updates and Discord.") +
+      h("Discord and server location") + row("Show what you're playing on Discord", "", tg(true)) +
+      row("Show server location", "A small popup when you join a server.", tg(true)) +
+      h("Launching") + row("Close FastStrap after launch", "", tg(false)) +
+      row("Update FastStrap automatically", "", tg(true)) +
+      row("Open Roblox links with FastStrap", "The Play button on roblox.com goes through FastStrap.", tg(true)),
+    performance: head("Performance", "Small performance boosts from the Windows side.", "Beta. Use at your own risk.") +
+      h("Roblox") + row("Roblox priority", "", dd("High")) +
+      row("Stop Windows from throttling Roblox", "", tg(true)) +
+      row("Use the high-performance graphics card", "", tg(true)) +
+      h("While playing") + row("High performance power plan", "", tg(false)) +
+      row("Lower background apps", "", tg(false)) +
+      h("Windows settings") + row("Windows Game Mode", "", tg(true)) +
+      row("Turn off Game Bar recording", "", tg(false)),
+    filters: head("Filters", "Give Roblox a different look, applied from outside the game.") +
+      row("Contrast", "", rng(60)) + row("Warmth", "", rng(45)) + row("Brightness", "", rng(50)) + row("Vignette", "", rng(25)),
+    skies: head("Skies", "Change the sky you see in Roblox.", "Beta. Use at your own risk.") + h("Pick a sky") +
+      '<div class="tiles">' + skies.map(function (s, i) { return '<button type="button" class="tile' + (i === 0 ? ' on' : '') + '"><img src="img/sky-' + s[0] + '.jpg" alt=""><span>' + s[1] + '</span></button>'; }).join("") + '</div>' +
+      '<div class="ph"></div>' + row("Your own sky", "Import a panorama, 6 face images or a zip.", pb("Import…")),
+    mods: head("Mods", "Change Roblox's death sound, mouse cursor and font.", "Beta. Use at your own risk.") +
+      row("Death sound", "", '<span style="display:flex;gap:6px">' + dd("Boom") + pb("Play") + '</span>') +
+      h("Mouse cursor") + '<div class="curs">' + cursors.map(function (c, i) { return '<button type="button" class="cur' + (i === 3 ? ' on' : '') + '"><img src="img/cur-' + c + '.png" alt=""></button>'; }).join("") + '</div>' +
+      '<div class="ph"></div>' + row("Font", "Use your own .ttf or .otf font in Roblox.", pb("Choose…")),
+    profiles: head("Profiles", "Save setups and switch between them in one click on the home screen.") +
+      row("Save current settings as a profile", "", pb("Save", true)) + h("Your profiles") +
+      '<div class="plist">' + row("Competitive", "240 FPS, Fast graphics", pb("Use")) + row("Chill", "144 FPS, High graphics, Galaxy sky", pb("Use")) + row("Laptop", "60 FPS, Fast graphics", pb("Use")) + '</div>',
+    extras: head("Extras", "Handy extras. Everything here is off until you turn it on.") +
+      h("While playing") + row("AFK Notice", "Plays a sound before Roblox kicks you for being idle.", tg(true)) +
+      row("Mute Roblox when tabbed out", "", tg(false)) + row("Keep PC awake while playing", "", tg(false)) +
+      h("Your games") + row("Playtime", "See how long you've played each game.", pb("View")) +
+      row("Clean up old Roblox logs", "", tg(false)),
+    advanced: head("Advanced", "FastFlags and tools for experienced users.") + h("FastFlags") +
+      '<div class="bar">' + pb("Add", true) + pb("Import") + pb("Export") + pb("Remove all") + '</div>' +
+      '<div class="flags"><div class="fh"><span>Name</span><span>Value</span></div><div><code>DFIntTaskSchedulerTargetFps</code><code>240</code></div><div><code>FIntDebugForceMSAASamples</code><code>4</code></div><div><code>DFIntTextureQualityOverride</code><code>3</code></div></div>' +
+      h("Tools") + row("FastStrap folder", "", pb("Open")) + row("Desktop shortcut", "", pb("Create"))
+  };
+  var navs = document.querySelectorAll("[data-page]");
+  function show(page) {
+    navs.forEach(function (n) { n.classList.toggle("on", n.dataset.page === page && n.classList.contains("nav")); });
+    pane.classList.toggle("home-pane", page === "home");
+    pane.innerHTML = page === "home" ? homeHTML : pages[page];
+    pane.scrollTop = 0;
+    pane.classList.remove("swap"); void pane.offsetWidth; pane.classList.add("swap");
+  }
+  navs.forEach(function (n) { n.addEventListener("click", function () { show(n.dataset.page); }); });
+  pane.addEventListener("click", function (e) {
+    var b = e.target.closest(".tg"); if (b) { b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); return; }
+    var pick = e.target.closest(".radio,.tile,.cur");
+    if (pick) { pick.parentNode.querySelectorAll("." + pick.classList[0]).forEach(function (x) { x.classList.remove("on"); }); pick.classList.add("on"); }
+    var sw = e.target.closest(".sw i");
+    if (sw) { sw.parentNode.querySelectorAll("i").forEach(function (x) { x.classList.remove("on"); }); sw.classList.add("on"); }
+  });
+  pane.classList.add("home-pane");
+})();
+
+// Donate popup
+(function () {
+  var modal = document.getElementById("donateModal");
+  var closeBtn = modal.querySelector(".close");
+  var opener = null;
+  function open(e) { opener = e.currentTarget; modal.classList.add("open"); closeBtn.focus(); }
+  function close() { modal.classList.remove("open"); if (opener) opener.focus(); }
+  document.querySelectorAll("[data-donate]").forEach(function (b) { b.addEventListener("click", open); });
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) close(); });
+})();
+</script>
+</body>
+</html>

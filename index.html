@@ -8,12 +8,12 @@
 <meta property="og:site_name" content="FastStrap">
 <meta property="og:title" content="FastStrap – The faster way to play Roblox">
 <meta property="og:url" content="https://faststrap.app/">
-<meta property="og:image" content="https://faststrap.app/banner.png">
+<meta property="og:image" content="https://faststrap.app/banner.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FastStrap – The faster way to play Roblox">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://faststrap.app/banner.png">
+<meta name="twitter:image" content="https://faststrap.app/banner.png?v=2">
 <meta name="theme-color" content="#0f3d91">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -94,6 +94,7 @@ hr{border:0;border-top:1px solid #1d232d}
 /* everything pops in as it scrolls into view, and again each time it comes back */
 .js .reveal{opacity:0;transform:translateY(70px) scale(.96);filter:blur(6px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none;filter:none}
+.js .fa-mini.reveal.in{transform:none}
 .js .reveal.out{transition-duration:.25s;transition-delay:0ms}
 /* donate */
 .give{margin-top:100px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:40px}
@@ -236,6 +237,21 @@ hr{border:0;border-top:1px solid #1d232d}
 .fa-bang{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#FF9F1A;color:#000;font-size:10px;margin-left:6px}
 .fa-foot{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--fa-foot);border-top:1px solid var(--fa-line)}
 
+/* small copies of the app windows next to each feature */
+.fa.fa-mini{position:relative;width:100%;max-width:560px;height:auto;transform:none;left:auto;top:auto;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.fa-mbody{padding:18px 20px 20px}
+.fa-combo.open{border-color:var(--fa-acc)}
+.fa-menu{margin:-2px 0 0 auto;width:160px;background:var(--fa-card);border:1px solid var(--fa-rim);border-radius:6px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.fa-menu div{padding:6px 10px;border-radius:4px}
+.fa-menu div.on{background:var(--fa-chk)}
+.fa-ghead{display:flex;align-items:center;gap:14px;background:var(--fa-card);border-radius:10px;padding:12px;margin-bottom:12px}
+.fa-ghead>i{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#3ddc97,#1f8fff);flex:none}
+.fa-srv{display:grid;grid-template-columns:150px 1fr 1fr auto;align-items:center;background:var(--fa-card);border-radius:8px;padding:10px 10px 10px 14px;margin-bottom:6px}
+.fa-track{width:120px;height:4px;border-radius:2px;background:var(--fa-rim);margin-top:5px}
+.fa-track i{display:block;height:4px;border-radius:2px;background:var(--fa-acc)}
+.fa-mini .fa-btn{margin-left:8px}
+.fa-mini .fa-seg button{cursor:default}
+
 @media (max-width:980px){
   .top{padding:0 20px}
   .links{gap:18px;font-size:14px}
@@ -288,28 +304,23 @@ hr{border:0;border-top:1px solid #1d232d}
     <p class="lead reveal" style="--d:100ms">The things people use it for every day.</p>
     <div class="rows">
       <div class="row">
-        <div class="txt reveal"><h3>No more 60 FPS cap</h3><p>Set it to 144, 240 or uncapped. It sticks, even after Roblox updates.</p></div>
-        <div class="win reveal" style="--d:150ms" aria-hidden="true">
-          <div class="tb"><img src="logo.png" alt="">FastStrap · Graphics<span class="x">–▢✕</span></div>
-          <div class="wb">
-            <div class="lab">FPS cap</div>
-            <div class="big">240<span>FPS</span></div>
-            <div class="sl"><i></i><b></b></div>
-            <div class="chips"><div>60</div><div>144</div><div class="on">240</div><div>No cap</div></div>
+        <div class="txt reveal"><h3>No more 60 FPS cap</h3><p>Pick 144, 240 or type your own number. It sticks, even after Roblox updates.</p></div>
+        <div class="fa fa-mini reveal" data-theme="Dark" style="--d:150ms" aria-hidden="true"><div class="fa-title"><img src="favicon.png" alt=""><span>FastStrap Settings</span><div class="fa-caps"><i>&#8212;</i><i>&#9744;</i><i>&#10005;</i></div></div>
+          <div class="fa-mbody">
+            <div class="fa-card fa-row"><div class="fa-rt"><div>Max FPS</div><div class="fa-sub">Match it to your monitor if you're not sure.</div></div><span class="fa-combo open" style="min-width:130px">240<i></i></span></div>
+            <div class="fa-menu"><div>Unchanged</div><div>30</div><div>60</div><div>144</div><div class="on">240</div><div>Custom</div></div>
           </div>
         </div>
       </div>
 
       <div class="row rev">
         <div class="txt reveal"><h3>Graphics in one click</h3><p>Pick Fast if your PC struggles, High if it doesn't. FastStrap handles the rest.</p></div>
-        <div class="win reveal" style="--d:150ms" aria-hidden="true">
-          <div class="tb"><img src="logo.png" alt="">FastStrap · Graphics<span class="x">–▢✕</span></div>
-          <div class="wb">
-            <div class="lab">Preset</div>
-            <div class="pre">
-              <div><div class="bars"><s class="lit" style="height:8px"></s><s style="height:12px"></s><s style="height:16px"></s><s style="height:20px"></s></div><h4>Fast</h4><p>Most FPS. Best for low-end PCs.</p></div>
-              <div><div class="bars"><s class="lit" style="height:8px"></s><s class="lit" style="height:12px"></s><s style="height:16px"></s><s style="height:20px"></s></div><h4>Balanced</h4><p>Good looks, smooth FPS.</p></div>
-              <div class="on"><div class="bars"><s class="lit" style="height:8px"></s><s class="lit" style="height:12px"></s><s class="lit" style="height:16px"></s><s class="lit" style="height:20px"></s></div><h4>High</h4><p>Sharpest shadows and textures.</p></div>
+        <div class="fa fa-mini reveal" data-theme="Dark" style="--d:150ms" aria-hidden="true"><div class="fa-title"><img src="favicon.png" alt=""><span>FastStrap Settings</span><div class="fa-caps"><i>&#8212;</i><i>&#9744;</i><i>&#10005;</i></div></div>
+          <div class="fa-mbody">
+            <div class="fa-card" style="margin:0"><div class="fa-h15">Graphics style</div><div class="fa-sub" style="margin:2px 0 8px">Most players only need to pick one of these.</div>
+              <div class="fa-radio"><span class="fa-ring"><i></i></span><span><span>Fast</span><span class="fa-sub">More FPS, simpler graphics. Good for laptops and older PCs.</span></span></div>
+              <div class="fa-radio on"><span class="fa-ring"><i></i></span><span><span>Balanced<span class="fa-rec"> · recommended for your PC</span></span><span class="fa-sub">Smooth and still looks good.</span></span></div>
+              <div class="fa-radio"><span class="fa-ring"><i></i></span><span><span>High</span><span class="fa-sub">Highest quality Roblox allows. Needs a strong graphics card.</span></span></div>
             </div>
           </div>
         </div>
@@ -317,14 +328,13 @@ hr{border:0;border-top:1px solid #1d232d}
 
       <div class="row">
         <div class="txt reveal"><h3>Find a good server</h3><p>See where each server is and what your ping would be before you join.</p></div>
-        <div class="win reveal" style="--d:150ms" aria-hidden="true">
-          <div class="tb"><img src="logo.png" alt="">FastStrap · Server finder<span class="x">–▢✕</span></div>
-          <div class="wb srv">
-            <div class="h"><span>Region</span><span>Ping</span><span>Players</span><span></span></div>
-            <div><span>Frankfurt, DE</span><span class="ms">14 ms</span><span>27/30</span><span class="jn">Join</span></div>
-            <div><span>Amsterdam, NL</span><span class="ms">22 ms</span><span>18/30</span><span class="jn">Join</span></div>
-            <div><span>Paris, FR</span><span class="ms">29 ms</span><span>30/30</span><span class="jn">Join</span></div>
-            <div><span>London, UK</span><span class="ms y">41 ms</span><span>9/30</span><span class="jn">Join</span></div>
+        <div class="fa fa-mini reveal" data-theme="Dark" style="--d:150ms" aria-hidden="true"><div class="fa-title"><img src="favicon.png" alt=""><span>Server finder</span><div class="fa-caps"><i>&#8212;</i><i>&#9744;</i><i>&#10005;</i></div></div>
+          <div class="fa-mbody srvb">
+            <div class="fa-sub" style="font-size:12px;margin:0 0 6px 2px;color:var(--fa-fg)">Paste a game link or place ID</div>
+            <div class="fa-inline" style="margin-bottom:12px"><span class="fa-input" style="flex:1;color:var(--fa-fg)">roblox.com/games/920587237</span><span class="fa-btn">Search</span></div>
+            <div class="fa-ghead"><i></i><div style="flex:1"><div style="font-size:17px;font-weight:600">Island Tycoon</div><div class="fa-sub">by Builder Studio</div></div><span class="fa-btn">Play</span></div>
+            <div class="fa-inline" style="justify-content:space-between;margin-bottom:10px"><div class="fa-seg" style="margin-left:-6px"><button class="on">Lowest ping</button><button>Fewest players</button><button>Most players</button></div><span class="fa-btn">Refresh</span></div>
+            <div class="fa-srv"><div><div style="font-size:13px">24 / 30 players</div><div class="fa-track"><i style="width:96px"></i></div></div><div><div class="fa-sub" style="font-size:11px">Ping</div><div style="font-size:13px;color:#4CC26B">38 ms</div></div><div><div class="fa-sub" style="font-size:11px">Server FPS</div><div style="font-size:13px">60</div></div><span class="fa-btn acc">Join</span></div><div class="fa-srv"><div><div style="font-size:13px">17 / 30 players</div><div class="fa-track"><i style="width:68px"></i></div></div><div><div class="fa-sub" style="font-size:11px">Ping</div><div style="font-size:13px;color:#4CC26B">52 ms</div></div><div><div class="fa-sub" style="font-size:11px">Server FPS</div><div style="font-size:13px">60</div></div><span class="fa-btn acc">Join</span></div><div class="fa-srv"><div><div style="font-size:13px">29 / 30 players</div><div class="fa-track"><i style="width:116px"></i></div></div><div><div class="fa-sub" style="font-size:11px">Ping</div><div style="font-size:13px;color:#E0B03A">95 ms</div></div><div><div class="fa-sub" style="font-size:11px">Server FPS</div><div style="font-size:13px">59</div></div><span class="fa-btn acc">Join</span></div>
           </div>
         </div>
       </div>

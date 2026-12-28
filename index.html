@@ -252,6 +252,14 @@ hr{border:0;border-top:1px solid #1d232d}
 .fa-mini .fa-btn{margin-left:8px}
 .fa-mini .fa-seg button{cursor:default}
 
+.wlogo{width:56px;height:56px;display:block;margin:4px auto 14px}
+button.opt{width:100%;font:inherit;color:inherit;cursor:pointer}
+.later{margin-top:14px;background:none;border:0;color:var(--dim);font:inherit;font-size:13px;cursor:pointer}
+.later:hover{color:var(--text)}
+.modal .card{animation:popIn .35s cubic-bezier(.16,1,.3,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.modal .card{animation:none}}
+
 @media (max-width:980px){
   .top{padding:0 20px}
   .links{gap:18px;font-size:14px}
@@ -340,13 +348,6 @@ hr{border:0;border-top:1px solid #1d232d}
       </div>
     </div>
 
-    <div class="give reveal" id="donate">
-      <div><h2>Like FastStrap?</h2><p>It's free and always will be. If it made your games better, you can help keep it going.</p></div>
-      <div class="gb">
-        <a class="btn primary" href="https://www.roblox.com/games/115879016719411/Baseplate#!/store" target="_blank" rel="noopener">Donate Robux</a>
-        <a class="btn ghost" href="https://paypal.me/faststrap" target="_blank" rel="noopener">Donate with PayPal</a>
-      </div>
-    </div>
   </section>
 </main>
 
@@ -365,6 +366,20 @@ hr{border:0;border-top:1px solid #1d232d}
     </div>
   </div>
 </footer>
+
+<div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="card">
+    <button class="close" type="button" aria-label="Close">✕</button>
+    <img class="wlogo" src="logo.png" alt="">
+    <h3 id="welcomeTitle">Enjoying FastStrap?</h3>
+    <p>Donating is not required, but it would help keep the project going for free :)</p>
+    <div class="opts">
+      <a class="opt" href="https://discord.gg/faststrap" target="_blank" rel="noopener"><div><b>Join our Discord</b><span>discord.gg/faststrap</span></div><span>›</span></a>
+      <button type="button" class="opt" data-donate-from-welcome><div><b>Donate</b><span>Robux or PayPal</span></div><span>›</span></button>
+    </div>
+    <button type="button" class="later">Maybe later</button>
+  </div>
+</div>
 
 <div class="modal" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
   <div class="card">
@@ -446,17 +461,36 @@ document.documentElement.classList.add("js");
   });
 })();
 
-// Donate popup
+// Popups: the welcome message when the site opens, and the donate options
 (function () {
-  var modal = document.getElementById("donateModal");
-  var closeBtn = modal.querySelector(".close");
-  var opener = null;
-  function open(e) { opener = e.currentTarget; modal.classList.add("open"); closeBtn.focus(); }
-  function close() { modal.classList.remove("open"); if (opener) opener.focus(); }
-  document.querySelectorAll("[data-donate]").forEach(function (b) { b.addEventListener("click", open); });
-  closeBtn.addEventListener("click", close);
-  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) close(); });
+  var last = null;
+  function open(modal, from, quiet) { last = from || document.activeElement; modal.classList.add("open"); if (!quiet) modal.querySelector(".close").focus(); }
+  function close(modal) { modal.classList.remove("open"); if (last && last.focus) last.focus(); }
+  document.querySelectorAll(".modal").forEach(function (m) {
+    m.querySelector(".close").addEventListener("click", function () { close(m); });
+    m.addEventListener("click", function (e) { if (e.target === m) close(m); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".modal.open").forEach(close);
+  });
+
+  var donate = document.getElementById("donateModal");
+  var welcome = document.getElementById("welcomeModal");
+  document.querySelectorAll("[data-donate]").forEach(function (b) { b.addEventListener("click", function () { open(donate, b); }); });
+  welcome.querySelector("[data-donate-from-welcome]").addEventListener("click", function () { welcome.classList.remove("open"); open(donate); });
+  welcome.querySelector(".later").addEventListener("click", function () { close(welcome); });
+
+  // Show the welcome message once per visit, shortly after the page opens
+  var seen = false;
+  try { seen = sessionStorage.getItem("fs-welcome") === "1"; } catch (e) {}
+  if (!seen) {
+    setTimeout(function () {
+      if (document.querySelector(".modal.open")) return;
+      open(welcome, null, true);
+      try { sessionStorage.setItem("fs-welcome", "1"); } catch (e) {}
+    }, 1200);
+  }
 })();
 </script>
 </body>
